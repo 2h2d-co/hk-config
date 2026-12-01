@@ -4,6 +4,20 @@ All notable changes to `hk-config` will be documented in this file.
 See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## [v0.21.0](https://github.com/2h2d-co/hk-config/compare/v0.20.0..v0.21.0) - 2026-12-01
+#### Features
+- ![BREAKING](https://img.shields.io/badge/BREAKING-red) require hk 2.14.0 - ([9254b19](https://github.com/2h2d-co/hk-config/commit/9254b194f4ea86cd9a726b6a940a2b2b72ba1ed3)) - Kaan Ozdokmeci
+#### Documentation
+- point examples at v0.20.0 - ([efc55c4](https://github.com/2h2d-co/hk-config/commit/efc55c42af76bbd9d1b93ec2025a922a2fe7c278)) - Kaan Ozdokmeci
+#### Continuous Integration
+- run workflows with mise 2026.11.12 - ([1e282e7](https://github.com/2h2d-co/hk-config/commit/1e282e79b5bd3fe48f999653f02d0ddf45f6dc61)) - Kaan Ozdokmeci
+- update jdx/mise-action to 5.3.0 - ([a10512d](https://github.com/2h2d-co/hk-config/commit/a10512d2dbc28c682a72fc2355d315b0102207e5)) - Kaan Ozdokmeci
+#### Miscellaneous Chores
+- (**tools**) update hk to 2.14.0 - ([2189f65](https://github.com/2h2d-co/hk-config/commit/2189f65ffdb0f5f6dc3285d6fe9b13c5f9b11d47)) - Kaan Ozdokmeci
+- (**tools**) update zizmor to 1.33.1 - ([eedd2f3](https://github.com/2h2d-co/hk-config/commit/eedd2f3706fdb07c61c9d4b4122cd6c56f775139)) - Kaan Ozdokmeci
+- (**tools**) update pkl to 0.33.1 and ruff to 0.17.6 - ([ae557de](https://github.com/2h2d-co/hk-config/commit/ae557de28ced855fc2599a8e69b103783cf1332c)) - Kaan Ozdokmeci
+
+- - -
 ## [v0.20.0](https://github.com/2h2d-co/hk-config/compare/v0.19.0..v0.20.0) - 2026-11-24
 #### Features
 - ![BREAKING](https://img.shields.io/badge/BREAKING-red) require hk 2.13.0 - ([0ad3474](https://github.com/2h2d-co/hk-config/commit/0ad347449c9ace56ba9e1e90217b6f778aa955e8)) - Kaan Ozdokmeci
