@@ -1,5 +1,5 @@
-import "package://github.com/jdx/hk/releases/download/v2.13.0/hk@2.13.0#/Config.pkl" as Config
-import "package://github.com/jdx/hk/releases/download/v2.13.0/hk@2.13.0#/Builtins.pkl"
+import "package://github.com/jdx/hk/releases/download/v2.14.0/hk@2.14.0#/Config.pkl" as Config
+import "package://github.com/jdx/hk/releases/download/v2.14.0/hk@2.14.0#/Builtins.pkl"
 // The project's package manager installs these tools, so their versions stay in its lockfile.
 // Steps call them from node_modules/.bin at the repository root instead of relying on PATH.
 local function bin(tool: String): String = "\"{{root}}/node_modules/.bin/\(tool)\""
@@ -15,6 +15,8 @@ typeScriptSteps = new Mapping<String, Config.Step> {
     fix { command = "\(bin("oxfmt")) --write --no-error-on-unmatched-pattern {{files}}" }
   }
   ["oxlint"] = (Builtins.ox_lint) {
+    // The check prints oxlint's text report, not the builtin's SARIF.
+    diagnostic_format = null
     check { command = "\(bin("oxlint")) --deny-warnings --no-error-on-unmatched-pattern {{files}}" }
     fix { command = "\(bin("oxlint")) --deny-warnings --no-error-on-unmatched-pattern --fix {{files}}" }
   }
