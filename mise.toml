@@ -5,12 +5,12 @@ locked = true
 minimum_release_age = "7d"
 
 [tools]
-hk = { version = "2.14.0", workflow = "release.yml", postinstall = "hk install --mise" }
+hk = { version = "2.15.0", workflow = "release.yml", postinstall = "hk install --mise" }
 pkl = "0.33.1"
 betterleaks = "1.10.1"
 cocogitto = "7.0.0"
 zizmor = "1.33.1"
-jactionlint = "2.6.0"
+jactionlint = "2.7.0"
 shfmt = "3.14.1"
 shellcheck = "0.11.0"
 python = "3.15.2"
