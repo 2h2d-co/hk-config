@@ -4,6 +4,17 @@ All notable changes to `hk-config` will be documented in this file.
 See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## [v0.22.0](https://github.com/2h2d-co/hk-config/compare/v0.21.0..v0.22.0) - 2026-12-08
+#### Features
+- ![BREAKING](https://img.shields.io/badge/BREAKING-red) require hk 2.15.0 - ([651fe34](https://github.com/2h2d-co/hk-config/commit/651fe347cc56c2a88a51fb2e331b57f9c271d25f)) - Kaan Ozdokmeci
+#### Documentation
+- point examples at v0.21.0 - ([d481fb2](https://github.com/2h2d-co/hk-config/commit/d481fb2995be7b628b3514fe04ad811644614723)) - Kaan Ozdokmeci
+#### Continuous Integration
+- update jdx/mise-action to 5.4.0 and run mise 2026.11.16 - ([075cd18](https://github.com/2h2d-co/hk-config/commit/075cd1898041b962cc3b41df6ddbf5c412d99f18)) - Kaan Ozdokmeci
+#### Miscellaneous Chores
+- (**tools**) update hk to 2.15.0 and jactionlint to 2.7.0 - ([c129cb5](https://github.com/2h2d-co/hk-config/commit/c129cb5b852e73e41ecbda162514bce47d3bf2c9)) - Kaan Ozdokmeci
+
+- - -
 ## [v0.21.0](https://github.com/2h2d-co/hk-config/compare/v0.20.0..v0.21.0) - 2026-12-01
 #### Features
 - ![BREAKING](https://img.shields.io/badge/BREAKING-red) require hk 2.14.0 - ([9254b19](https://github.com/2h2d-co/hk-config/commit/9254b194f4ea86cd9a726b6a940a2b2b72ba1ed3)) - Kaan Ozdokmeci
