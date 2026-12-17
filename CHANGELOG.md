@@ -4,6 +4,20 @@ All notable changes to `hk-config` will be documented in this file.
 See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## [v0.23.0](https://github.com/2h2d-co/hk-config/compare/v0.22.0..v0.23.0) - 2026-12-17
+#### Features
+- ![BREAKING](https://img.shields.io/badge/BREAKING-red) require hk 2.16.0 - ([6e8d831](https://github.com/2h2d-co/hk-config/commit/6e8d83165b70a583208debe05d836ab93ecc1730)) - Kaan Ozdokmeci
+#### Documentation
+- point examples at v0.22.0 - ([fed3694](https://github.com/2h2d-co/hk-config/commit/fed3694b4d4418597858cb793d346e89db5e878a)) - Kaan Ozdokmeci
+#### Continuous Integration
+- update jdx/mise-action to 5.6.0 and run mise 2026.12.6 - ([6c8ad1b](https://github.com/2h2d-co/hk-config/commit/6c8ad1b2f67f198049ca742d91957277b312c103)) - Kaan Ozdokmeci
+- update jdx/mise-action to 5.5.0 and run mise 2026.12.1 - ([a7cbe69](https://github.com/2h2d-co/hk-config/commit/a7cbe69448dea05eb06f005db419d023f1b796da)) - Kaan Ozdokmeci
+#### Miscellaneous Chores
+- (**tools**) update hk to 2.16.0 and jactionlint to 2.7.2 - ([dadc853](https://github.com/2h2d-co/hk-config/commit/dadc85336fdffcc692bf198c6e0ec0a4ad5d3781)) - Kaan Ozdokmeci
+- (**tools**) update jactionlint to 2.7.1 - ([72636bd](https://github.com/2h2d-co/hk-config/commit/72636bd0acb25651801ed9004a87be79ddabc2e1)) - Kaan Ozdokmeci
+- (**tools**) update Python to 3.15.3, shfmt to 3.15.0, and shellcheck to 0.12.0 - ([be843d7](https://github.com/2h2d-co/hk-config/commit/be843d7013e169eec098de9bee974beb95ae3135)) - Kaan Ozdokmeci
+
+- - -
 ## [v0.22.0](https://github.com/2h2d-co/hk-config/compare/v0.21.0..v0.22.0) - 2026-12-08
 #### Features
 - ![BREAKING](https://img.shields.io/badge/BREAKING-red) require hk 2.15.0 - ([651fe34](https://github.com/2h2d-co/hk-config/commit/651fe347cc56c2a88a51fb2e331b57f9c271d25f)) - Kaan Ozdokmeci
