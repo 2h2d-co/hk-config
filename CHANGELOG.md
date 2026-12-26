@@ -4,6 +4,18 @@ All notable changes to `hk-config` will be documented in this file.
 See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## [v0.24.0](https://github.com/2h2d-co/hk-config/compare/v0.23.0..v0.24.0) - 2026-12-26
+#### Features
+- ![BREAKING](https://img.shields.io/badge/BREAKING-red) require betterleaks 2, arbitre 3, and hk 2.18.0 - ([75353b6](https://github.com/2h2d-co/hk-config/commit/75353b6fc7d5ab2395e6f06b70dae48b651ed143)) - Kaan Ozdokmeci
+#### Documentation
+- point examples at v0.23.0 - ([aaf3f0e](https://github.com/2h2d-co/hk-config/commit/aaf3f0e9f1c6df94dca70714ef08640be76ed75f)) - Kaan Ozdokmeci
+#### Continuous Integration
+- (**deps**) update jdx/mise-action to 5.6.1 - ([ca14380](https://github.com/2h2d-co/hk-config/commit/ca143807e08210c776dbb067c58d93c2c5bf351f)) - Kaan Ozdokmeci
+#### Miscellaneous Chores
+- (**tools**) update hk to 2.18.0, Pkl to 0.33.2, and Ruff to 0.17.8 - ([1faca26](https://github.com/2h2d-co/hk-config/commit/1faca26a0e8a5996e5ceeb158e17ba39f41b872c)) - Kaan Ozdokmeci
+- (**tools**) update ruff to 0.17.7 - ([ca829df](https://github.com/2h2d-co/hk-config/commit/ca829df4368ffa13d06442bc7d71adf37b731760)) - Kaan Ozdokmeci
+
+- - -
 ## [v0.23.0](https://github.com/2h2d-co/hk-config/compare/v0.22.0..v0.23.0) - 2026-12-17
 #### Features
 - ![BREAKING](https://img.shields.io/badge/BREAKING-red) require hk 2.16.0 - ([6e8d831](https://github.com/2h2d-co/hk-config/commit/6e8d83165b70a583208debe05d836ab93ecc1730)) - Kaan Ozdokmeci
