@@ -1,5 +1,5 @@
-import "package://github.com/jdx/hk/releases/download/v2.16.0/hk@2.16.0#/Config.pkl" as Config
-import "package://github.com/jdx/hk/releases/download/v2.16.0/hk@2.16.0#/Builtins.pkl"
+import "package://github.com/jdx/hk/releases/download/v2.18.0/hk@2.18.0#/Config.pkl" as Config
+import "package://github.com/jdx/hk/releases/download/v2.18.0/hk@2.18.0#/Builtins.pkl"
 
 // Show when steps are skipped because a profile is not enabled. Every tool a step calls is
 // required: a missing tool fails the step instead of skipping it. Steps skipped by a false
@@ -112,20 +112,48 @@ baseSteps = new Mapping<String, Config.Step> {
   ["trailing-whitespace"] = Builtins.trailing_whitespace
   ["detect-private-key"] = Builtins.detect_private_key
 
+  // Betterleaks 2 loads no repository config on its own. The step never contacts credential
+  // providers, even when the environment enables validation or analysis.
   ["betterleaks"] = new Config.Step {
     types = List("text")
     batch = true
     check = #"""
-      if [ -z "${BETTERLEAKS_CONFIG:-}${GITLEAKS_CONFIG:-}${BETTERLEAKS_CONFIG_TOML:-}${GITLEAKS_CONFIG_TOML:-}" ]; then
-        for config in .betterleaks.toml .gitleaks.toml; do
-          if [ -f "$config" ]; then
-            export BETTERLEAKS_CONFIG="$config"
-            break
-          fi
-        done
+      if [ -z "${BETTERLEAKS_CONFIG:-}${BETTERLEAKS_CONFIG_TOML:-}" ] && [ -f .betterleaks.toml ]; then
+        export BETTERLEAKS_CONFIG=.betterleaks.toml
       fi
-      betterleaks dir --redact --verbose --no-banner {{files}}
+      betterleaks fs --redact --no-banner --log-level=warn --validate=false --analyze=false -- {{files}}
       """#
+    tests {
+      // Split so that secret scanners do not flag this file.
+      local const fakePat = "ghp_" + "qOomCIZBWchHR4v5FPp9UiQRS9CyigrCkXXuIJQPfe63f12a"
+      local const secret = "token = \"\(fakePat)\"\n"
+      ["check bad file"] {
+        files = List("foo.txt")
+        tmpdir = true
+        write { ["foo.txt"] = secret }
+        expect { code = 1 }
+      }
+      ["check good file"] {
+        files = List("foo.txt")
+        tmpdir = true
+        write { ["foo.txt"] = "message = foobar\n" }
+        expect { code = 0 }
+      }
+      ["use the repository config"] {
+        files = List("foo.txt")
+        tmpdir = true
+        write {
+          ["foo.txt"] = secret
+          [".betterleaks.toml"] = """
+            [extend]
+            useDefault = true
+            disabledRules = ["generic-api-key", "github-pat"]
+
+            """
+        }
+        expect { code = 0 }
+      }
+    }
   }
   ["mise"] = Builtins.mise
 }

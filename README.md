@@ -33,8 +33,8 @@ tool is absent. A project provides the tools of every module it imports:
 
 | Module | Tools | Provided by |
 | --- | --- | --- |
-| `Base.pkl` | `betterleaks`, `cog`, `mise` | the project's `mise.toml` (`betterleaks`, `cocogitto`) |
-| `GitHubActions.pkl` | `jactionlint` 2, `zizmor` | the project's `mise.toml` |
+| `Base.pkl` | `betterleaks` 2, `cog`, `mise` | the project's `mise.toml` (`betterleaks`, `cocogitto`) |
+| `GitHubActions.pkl` | `arbitre` 3, `zizmor` | the project's `mise.toml` |
 | `Shell.pkl` | `shfmt`, `shellcheck` | the project's `mise.toml` |
 | `Python.pkl` | `python3`, `ruff` | the project's `mise.toml` (`python`, `ruff`) |
 | `TypeScript.pkl` | `oxfmt`, `oxlint`, `tsc` | the project's npm (or pnpm) dev dependencies, called from `node_modules/.bin` at the repository root |
@@ -53,7 +53,9 @@ itself. The syntax step compiles each file in memory with `python3`; unlike hk's
 
 The base config passes each hk batch's selected files to one multi-path `betterleaks` scan. Betterleaks scopes the scan to those paths while avoiding a separate scanner process for every file.
 
-Betterleaks only discovers `.betterleaks.toml` or `.gitleaks.toml` when its scan target is a directory, so it would apply its default rules to these file paths. The step therefore uses the first of `.betterleaks.toml` or `.gitleaks.toml` found at the repository root as `BETTERLEAKS_CONFIG`. This is the same file order Betterleaks uses. A config already set through `BETTERLEAKS_CONFIG`, `GITLEAKS_CONFIG`, `BETTERLEAKS_CONFIG_TOML`, or `GITLEAKS_CONFIG_TOML` takes precedence. Repositories without a config file use the default rules. Projects do not need an `env` override in `hk.pkl` for the repository config.
+Betterleaks 2 loads no repository config on its own. The step uses `.betterleaks.toml` at the repository root as `BETTERLEAKS_CONFIG`, unless `BETTERLEAKS_CONFIG` or `BETTERLEAKS_CONFIG_TOML` is already set. Repositories without that file use the default rules. Projects do not need an `env` override in `hk.pkl` for the repository config.
+
+The step passes `--validate=false --analyze=false`, so it never sends a found credential to its provider, even when the environment sets `BETTERLEAKS_VALIDATE` or `BETTERLEAKS_ANALYZE`.
 
 The `mise` formatter runs when mise config files are in the hook's file set.
 
@@ -76,7 +78,7 @@ Release tags must be lightweight tags. Create one with `git tag vX.Y.Z`; do not 
 Prefer domain-specific tools when they exist, then add generic formatters only for files without a better owner:
 
 - `mise fmt` understands mise config locations and intended formatting. Use TOML tools such as `taplo` or `tombi` for general TOML files, not as a replacement for the mise step.
-- `jactionlint` and `zizmor` understand GitHub Actions semantics. The shared jactionlint step runs jactionlint's `default` profile; a project chooses another profile with `profile:` in `.github/jactionlint.yaml`. The shared zizmor step uses its pedantic persona and audits suppressed findings with `--no-ignores`. Generic YAML tools can be useful in a future `Yaml.pkl`, but they do not replace Actions-specific checks.
+- `arbitre` and `zizmor` understand GitHub Actions semantics. The shared arbitre step runs arbitre's `default` profile; a project chooses another profile with `profile:` in `.github/arbitre.yaml`. The mise registry has no short name for arbitre yet, so pin it as `"github:jdx/arbitre"`. The shared zizmor step uses its pedantic persona and audits suppressed findings with `--no-ignores`. Generic YAML tools can be useful in a future `Yaml.pkl`, but they do not replace Actions-specific checks.
 - `hk validate` checks hk config semantics after Pkl evaluation. `pkl_format` is useful for formatting Pkl source, and `pkl eval` checks generic Pkl evaluation, but neither is a substitute for `hk validate` on hk config files.
 - Avoid two generic formatters owning the same file unless their output is stable together; if multiple fixers touch the same files, order them with `depends`.
 - The Oxfmt step passes `--no-error-on-unmatched-pattern`, allowing project-level Oxfmt ignore rules to filter every selected file without failing the hook. In fix mode, the step builds a patch with `hk util format-diff` from Oxfmt's stdin mode, which applies the same ignore rules.
@@ -117,7 +119,7 @@ hooks = Base.defaultHooks(projectSteps)
 
 `Base.defaultHooks(...)` declares the `pre-commit`, `pre-push`, `commit-msg`, `fix`, and `check` hooks. Under hk 2, `pre-commit` stages the fixes it applies, while `hk fix` leaves fixes unstaged. `pre-commit` always uses the setup hk recommends for a hook that applies fixes: `fix = true` and `stash = "git"`. hk sets unstaged work aside, fixes and checks the staged content, stages the fixes, and restores the unstaged work.
 
-The package requires hk 2.16.0 or newer. Pin `hk = "2.16.0"` in the project's `mise.toml`. The mise registry installs hk 2 through the `packslip` backend, which needs mise 2026.9.2 or newer, including the mise version pinned in CI. Lock every platform the project runs on, for example `mise lock --platform linux-x64,linux-arm64,macos-arm64`.
+The package requires hk 2.18.0 or newer. Pin `hk = "2.18.0"` in the project's `mise.toml`. The mise registry installs hk 2 through the `packslip` backend, which needs mise 2026.9.2 or newer, including the mise version pinned in CI. Lock every platform the project runs on, for example `mise lock --platform linux-x64,linux-arm64,macos-arm64`.
 
 Import only the stack modules the project uses. For base-only configuration, import only `Base.pkl` and pass `Base.baseSteps` to `Base.defaultHooks(...)`.
 
@@ -128,7 +130,7 @@ amends "package://github.com/2h2d-co/hk-config/releases/download/v0.23.0/hk-conf
 
 import "package://github.com/2h2d-co/hk-config/releases/download/v0.23.0/hk-config@0.23.0#/Base.pkl" as Base
 import "package://github.com/2h2d-co/hk-config/releases/download/v0.23.0/hk-config@0.23.0#/Python.pkl" as Python
-import "package://github.com/jdx/hk/releases/download/v2.16.0/hk@2.16.0#/Builtins.pkl"
+import "package://github.com/jdx/hk/releases/download/v2.18.0/hk@2.18.0#/Builtins.pkl"
 
 local repoSteps = new Mapping<String, Step> {
   ["taplo"] = Builtins.taplo

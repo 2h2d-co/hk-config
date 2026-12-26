@@ -1,8 +1,8 @@
-import "package://github.com/jdx/hk/releases/download/v2.16.0/hk@2.16.0#/Config.pkl" as Config
-import "package://github.com/jdx/hk/releases/download/v2.16.0/hk@2.16.0#/Builtins.pkl"
+import "package://github.com/jdx/hk/releases/download/v2.18.0/hk@2.18.0#/Config.pkl" as Config
+import "package://github.com/jdx/hk/releases/download/v2.18.0/hk@2.18.0#/Builtins.pkl"
 
 gitHubActionsSteps = new Mapping<String, Config.Step> {
-  ["jactionlint"] = Builtins.jactionlint
+  ["arbitre"] = Builtins.arbitre
   ["zizmor"] = (Builtins.zizmor) {
     check { command = "zizmor --no-progress --pedantic --no-ignores {{ files }}" }
     fix { command = "zizmor --no-progress --pedantic --no-ignores --fix {{ files }}" }
